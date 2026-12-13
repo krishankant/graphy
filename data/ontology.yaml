@@ -1,0 +1,57 @@
+# Quillon's ontology: what KINDS of things exist (classes), how they may be
+# connected (relations, each with a domain and a range), and rules that let the
+# graph derive facts nobody wrote down. Exported to OWL by `graphy ontology export`.
+name: Quillon supply ontology
+classes:
+  Organization: {comment: "A company, cooperative or group."}
+  Supplier: {parent: Organization, comment: "Sells us something we make products from."}
+  CoffeeFarm: {parent: Supplier, comment: "Grows green coffee."}
+  IngredientSupplier: {parent: Supplier, comment: "Supplies a non-coffee ingredient."}
+  SalesChannel: {comment: "Somewhere customers buy our products."}
+  Store: {parent: SalesChannel}
+  OnlineShop: {parent: SalesChannel}
+  Retailer: {parent: SalesChannel, comment: "Another company's shops that stock our products."}
+  Facility: {comment: "A building where we roast, pack or can."}
+  Place: {comment: "A geographic area."}
+  Country: {parent: Place}
+  Region: {parent: Place}
+  County: {parent: Place}
+  Town: {parent: Place}
+  Material: {comment: "Anything that goes into a product, including another product."}
+  Ingredient: {parent: Material}
+  GreenCoffeeLot: {parent: Ingredient, comment: "Unroasted coffee from one farm."}
+  Product: {parent: Material, comment: "Something we sell."}
+  Allergen: {}
+  Certification: {}
+  Incident: {comment: "An event that may disrupt supply or safety."}
+  Category: {comment: "A node of the product taxonomy."}
+relations:
+  supplies: {domain: [Supplier], range: [Ingredient], inverse: suppliedBy}
+  uses: {domain: [Product], range: [Material], inverse: usedIn, transitive: true}
+  producedAt: {domain: [Product], range: [Facility], inverse: produces}
+  locatedIn: {domain: [Organization, Facility, Place, SalesChannel], range: [Place], inverse: contains, transitive: true}
+  hasCertification: {domain: [CoffeeFarm], range: [Certification], inverse: certifies}
+  containsAllergen: {domain: [Material], range: [Allergen], inverse: foundIn}
+  sells: {domain: [SalesChannel], range: [Product], inverse: soldAt}
+  affects: {domain: [Incident], range: [Material, Facility, Supplier], inverse: affectedBy}
+  reportedBy: {domain: [Incident], range: [Organization], inverse: reported}
+  involvesAllergen: {domain: [Incident], range: [Allergen], inverse: involvedIn}
+  inCategory: {domain: [Product], range: [Category], inverse: hasProduct}
+  broader: {domain: [Category], range: [Category], inverse: narrower, transitive: true}
+rules:
+  - name: incident-reaches-users
+    explain: "If an incident affects something, it affects every product that uses it."
+    if: [["?i", affects, "?x"], ["?p", uses, "?x"]]
+    then: ["?i", affects, "?p"]
+  - name: outage-reaches-products
+    explain: "If an incident affects a facility, it affects every product made there."
+    if: [["?i", affects, "?f"], ["?p", producedAt, "?f"]]
+    then: ["?i", affects, "?p"]
+  - name: category-inherits
+    explain: "A product in a category is also in every broader category (taxonomy is-a)."
+    if: [["?p", inCategory, "?c"], ["?c", broader, "?d"]]
+    then: ["?p", inCategory, "?d"]
+  - name: allergen-inherits
+    explain: "A product contains every allergen its materials contain."
+    if: [["?p", uses, "?x"], ["?x", containsAllergen, "?a"]]
+    then: ["?p", containsAllergen, "?a"]

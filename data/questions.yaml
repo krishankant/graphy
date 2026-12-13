@@ -1,0 +1,53 @@
+# Evaluation questions. An answer is CORRECT when it mentions every `must` item
+# and none of the `must_not` items (the traps a half-right answer falls into).
+# kind: single-hop | multi-hop | taxonomy | aggregate | global
+- id: q01
+  kind: single-hop
+  question: Which country is Finca Las Brisas in?
+  must: [Guatemala]
+- id: q02
+  kind: single-hop
+  question: Where is Sidama Bloom roasted?
+  must: [Fernhill Roastery]
+- id: q03
+  kind: single-hop
+  question: What does Oatwell Mills supply?
+  must: [Oat Base]
+- id: q04
+  kind: multi-hop
+  question: Which products are affected by the frost in Huila?
+  must: [Huila Sunrise, Morning Harbor Blend, Morning Harbor Ground, Hazelnut Oat Latte]
+  must_not: [Sidama Bloom, Dark Fernhill Blend, Vanilla Dairy Latte]
+- id: q05
+  kind: multi-hop
+  question: Which stores sell a product affected by incident INC-2026-07?
+  must: [Pier Street, Old Mill]
+  must_not: [Greenbasket, Online Shop]
+- id: q06
+  kind: multi-hop
+  question: Which products can't be made while Fernhill Roastery is shut?
+  must: [Sidama Bloom, Dark Fernhill Blend, Quillon Cold Brew, Vanilla Dairy Latte]
+  must_not: [Huila Sunrise, Hazelnut Oat Latte]
+- id: q07
+  kind: multi-hop
+  question: Which Fairtrade-certified farm grows coffee used in the Hazelnut Oat Latte?
+  must: [Cooperativa Alto Huila]
+  must_not: [Sidama Highlands Union]
+- id: q08
+  kind: aggregate
+  question: Which allergens are in the products sold at Quillon Café Pier Street?
+  must: [tree nut, gluten, milk]
+- id: q09
+  kind: taxonomy
+  question: Which ready-to-drink products contain milk?
+  must: [Vanilla Dairy Latte]
+  must_not: [Hazelnut Oat Latte, Quillon Cold Brew]
+- id: q10
+  kind: taxonomy
+  question: List all the whole bean coffees.
+  must: [Huila Sunrise, Sidama Bloom, Morning Harbor Blend, Dark Fernhill Blend]
+  must_not: [Morning Harbor Ground, Cold Brew]
+- id: q11
+  kind: global
+  question: What are the main supply risks facing Quillon right now?
+  must: [Huila, Fernhill, Vanilla Syrup]

@@ -1,0 +1,40 @@
+# Quillon's product taxonomy: one tree of categories, broad at the top, narrow at the bottom.
+# Each concept has a preferred label, optional alternative labels (synonyms people use),
+# and children. Modelled on W3C SKOS: prefLabel, altLabel, broader/narrower.
+name: Quillon product taxonomy
+root:
+  id: all-products
+  label: All Products
+  children:
+    - id: coffee
+      label: Coffee
+      children:
+        - id: whole-bean
+          label: Whole Bean Coffee
+          alt: [beans, whole beans]
+          children:
+            - id: single-origin
+              label: Single-Origin Coffee
+              alt: [single origin, single-estate]
+            - id: blend
+              label: Blend
+              alt: [coffee blend, house blend]
+        - id: ground
+          label: Ground Coffee
+          alt: [ground, pre-ground, filter coffee]
+    - id: ready-to-drink
+      label: Ready-to-Drink
+      alt: [RTD, canned drinks, cans]
+      children:
+        - id: cold-brew
+          label: Cold Brew
+          alt: [cold-brew coffee]
+        - id: canned-latte
+          label: Canned Latte
+          alt: [latte, iced latte]
+    - id: tea
+      label: Tea
+      children:
+        - id: herbal-tea
+          label: Herbal Tea
+          alt: [tisane, infusion, cascara]

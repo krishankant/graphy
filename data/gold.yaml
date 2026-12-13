@@ -1,0 +1,154 @@
+# The hand-checked graph: every entity and fact in data/docs, with the document it came from.
+# `graphy build` loads this (offline); `graphy extract` makes one with an LLM and scores it against this.
+entities:
+  - {name: Cooperativa Alto Huila, type: CoffeeFarm}
+  - {name: Sidama Highlands Union, type: CoffeeFarm}
+  - {name: Finca Las Brisas, type: CoffeeFarm}
+  - {name: Kerinci Growers Group, type: CoffeeFarm}
+  - {name: Northfield Dairy, type: IngredientSupplier}
+  - {name: Oatwell Mills, type: IngredientSupplier}
+  - {name: Amberline Syrups, type: IngredientSupplier}
+  - {name: Huila Washed Caturra, type: GreenCoffeeLot}
+  - {name: Sidama Natural Heirloom, type: GreenCoffeeLot}
+  - {name: Huehue Washed Bourbon, type: GreenCoffeeLot}
+  - {name: Kerinci Wet-hulled, type: GreenCoffeeLot}
+  - {name: Sidama Cascara, type: Ingredient}
+  - {name: Whole Milk, type: Ingredient}
+  - {name: Oat Base, type: Ingredient}
+  - {name: Hazelnut Syrup, type: Ingredient}
+  - {name: Vanilla Syrup, type: Ingredient}
+  - {name: Huila, type: Region}
+  - {name: Sidama, type: Region}
+  - {name: Huehuetenango, type: Region}
+  - {name: Sumatra, type: Region}
+  - {name: Colombia, type: Country}
+  - {name: Ethiopia, type: Country}
+  - {name: Guatemala, type: Country}
+  - {name: Indonesia, type: Country}
+  - {name: Larkmouth, type: Town}
+  - {name: Fernhill, type: Town}
+  - {name: Wessmoor, type: County}
+  - {name: Fairtrade, type: Certification}
+  - {name: Organic, type: Certification}
+  - {name: Rainforest Alliance, type: Certification}
+  - {name: Milk, type: Allergen}
+  - {name: Gluten, type: Allergen}
+  - {name: Tree Nuts, type: Allergen, aliases: [tree nut, nuts]}
+  - {name: Harbor Street Roastery, type: Facility}
+  - {name: Fernhill Roastery, type: Facility, aliases: [Fernhill roaster]}
+  - {name: Larkmouth Canning Plant, type: Facility}
+  - {name: Huila Sunrise, type: Product}
+  - {name: Sidama Bloom, type: Product}
+  - {name: Morning Harbor Blend, type: Product}
+  - {name: Dark Fernhill Blend, type: Product}
+  - {name: Morning Harbor Ground, type: Product}
+  - {name: Quillon Cold Brew, type: Product, aliases: [cold brew]}
+  - {name: Hazelnut Oat Latte, type: Product}
+  - {name: Vanilla Dairy Latte, type: Product}
+  - {name: Cascara Cherry Tea, type: Product}
+  - {name: Quillon Café Pier Street, type: Store, aliases: [Pier Street café, Pier Street]}
+  - {name: Quillon Café Old Mill, type: Store, aliases: [Old Mill café, Old Mill]}
+  - {name: Quillon Online Shop, type: OnlineShop, aliases: [online shop]}
+  - {name: Greenbasket Markets, type: Retailer, aliases: [Greenbasket]}
+  - {name: INC-2026-07, type: Incident, aliases: [vanilla syrup cross-contact, syrup incident]}
+  - {name: INC-2026-09, type: Incident, aliases: [Huila frost, frost in Huila, frost]}
+  - {name: INC-2026-11, type: Incident, aliases: [Fernhill afterburner fault, afterburner fault, Fernhill shutdown]}
+triples:
+  # 01-coffee-farms.md
+  - [Cooperativa Alto Huila, locatedIn, Huila, 01-coffee-farms.md]
+  - [Huila, locatedIn, Colombia, 01-coffee-farms.md]
+  - [Cooperativa Alto Huila, hasCertification, Fairtrade, 01-coffee-farms.md]
+  - [Cooperativa Alto Huila, hasCertification, Organic, 01-coffee-farms.md]
+  - [Cooperativa Alto Huila, supplies, Huila Washed Caturra, 01-coffee-farms.md]
+  - [Sidama Highlands Union, locatedIn, Sidama, 01-coffee-farms.md]
+  - [Sidama, locatedIn, Ethiopia, 01-coffee-farms.md]
+  - [Sidama Highlands Union, hasCertification, Fairtrade, 01-coffee-farms.md]
+  - [Sidama Highlands Union, supplies, Sidama Natural Heirloom, 01-coffee-farms.md]
+  - [Sidama Highlands Union, supplies, Sidama Cascara, 01-coffee-farms.md]
+  - [Finca Las Brisas, locatedIn, Huehuetenango, 01-coffee-farms.md]
+  - [Huehuetenango, locatedIn, Guatemala, 01-coffee-farms.md]
+  - [Finca Las Brisas, hasCertification, Rainforest Alliance, 01-coffee-farms.md]
+  - [Finca Las Brisas, supplies, Huehue Washed Bourbon, 01-coffee-farms.md]
+  - [Kerinci Growers Group, locatedIn, Sumatra, 01-coffee-farms.md]
+  - [Sumatra, locatedIn, Indonesia, 01-coffee-farms.md]
+  - [Kerinci Growers Group, hasCertification, Organic, 01-coffee-farms.md]
+  - [Kerinci Growers Group, supplies, Kerinci Wet-hulled, 01-coffee-farms.md]
+  # 02-ingredient-suppliers.md
+  - [Northfield Dairy, supplies, Whole Milk, 02-ingredient-suppliers.md]
+  - [Whole Milk, containsAllergen, Milk, 02-ingredient-suppliers.md]
+  - [Oatwell Mills, supplies, Oat Base, 02-ingredient-suppliers.md]
+  - [Oat Base, containsAllergen, Gluten, 02-ingredient-suppliers.md]
+  - [Amberline Syrups, supplies, Hazelnut Syrup, 02-ingredient-suppliers.md]
+  - [Amberline Syrups, supplies, Vanilla Syrup, 02-ingredient-suppliers.md]
+  - [Hazelnut Syrup, containsAllergen, Tree Nuts, 02-ingredient-suppliers.md]
+  # 03-facilities.md
+  - [Harbor Street Roastery, locatedIn, Larkmouth, 03-facilities.md]
+  - [Fernhill Roastery, locatedIn, Fernhill, 03-facilities.md]
+  - [Larkmouth Canning Plant, locatedIn, Larkmouth, 03-facilities.md]
+  - [Fernhill, locatedIn, Wessmoor, 03-facilities.md]
+  - [Larkmouth, locatedIn, Wessmoor, 03-facilities.md]
+  # 04-whole-bean-and-ground.md
+  - [Huila Sunrise, uses, Huila Washed Caturra, 04-whole-bean-and-ground.md]
+  - [Huila Sunrise, producedAt, Harbor Street Roastery, 04-whole-bean-and-ground.md]
+  - [Huila Sunrise, inCategory, Single-Origin Coffee, 04-whole-bean-and-ground.md]
+  - [Sidama Bloom, uses, Sidama Natural Heirloom, 04-whole-bean-and-ground.md]
+  - [Sidama Bloom, producedAt, Fernhill Roastery, 04-whole-bean-and-ground.md]
+  - [Sidama Bloom, inCategory, Single-Origin Coffee, 04-whole-bean-and-ground.md]
+  - [Morning Harbor Blend, uses, Huila Washed Caturra, 04-whole-bean-and-ground.md]
+  - [Morning Harbor Blend, uses, Kerinci Wet-hulled, 04-whole-bean-and-ground.md]
+  - [Morning Harbor Blend, producedAt, Harbor Street Roastery, 04-whole-bean-and-ground.md]
+  - [Morning Harbor Blend, inCategory, Blend, 04-whole-bean-and-ground.md]
+  - [Dark Fernhill Blend, uses, Kerinci Wet-hulled, 04-whole-bean-and-ground.md]
+  - [Dark Fernhill Blend, uses, Huehue Washed Bourbon, 04-whole-bean-and-ground.md]
+  - [Dark Fernhill Blend, producedAt, Fernhill Roastery, 04-whole-bean-and-ground.md]
+  - [Dark Fernhill Blend, inCategory, Blend, 04-whole-bean-and-ground.md]
+  - [Morning Harbor Ground, uses, Morning Harbor Blend, 04-whole-bean-and-ground.md]
+  - [Morning Harbor Ground, producedAt, Harbor Street Roastery, 04-whole-bean-and-ground.md]
+  - [Morning Harbor Ground, inCategory, Ground Coffee, 04-whole-bean-and-ground.md]
+  # 05-ready-to-drink.md
+  - [Quillon Cold Brew, uses, Sidama Bloom, 05-ready-to-drink.md]
+  - [Quillon Cold Brew, producedAt, Larkmouth Canning Plant, 05-ready-to-drink.md]
+  - [Quillon Cold Brew, inCategory, Cold Brew, 05-ready-to-drink.md]
+  - [Hazelnut Oat Latte, uses, Morning Harbor Blend, 05-ready-to-drink.md]
+  - [Hazelnut Oat Latte, uses, Oat Base, 05-ready-to-drink.md]
+  - [Hazelnut Oat Latte, uses, Hazelnut Syrup, 05-ready-to-drink.md]
+  - [Hazelnut Oat Latte, producedAt, Larkmouth Canning Plant, 05-ready-to-drink.md]
+  - [Hazelnut Oat Latte, inCategory, Canned Latte, 05-ready-to-drink.md]
+  - [Vanilla Dairy Latte, uses, Dark Fernhill Blend, 05-ready-to-drink.md]
+  - [Vanilla Dairy Latte, uses, Whole Milk, 05-ready-to-drink.md]
+  - [Vanilla Dairy Latte, uses, Vanilla Syrup, 05-ready-to-drink.md]
+  - [Vanilla Dairy Latte, producedAt, Larkmouth Canning Plant, 05-ready-to-drink.md]
+  - [Vanilla Dairy Latte, inCategory, Canned Latte, 05-ready-to-drink.md]
+  # 06-tea.md
+  - [Cascara Cherry Tea, uses, Sidama Cascara, 06-tea.md]
+  - [Cascara Cherry Tea, producedAt, Harbor Street Roastery, 06-tea.md]
+  - [Cascara Cherry Tea, inCategory, Herbal Tea, 06-tea.md]
+  # 07-stores.md
+  - [Quillon Café Pier Street, locatedIn, Larkmouth, 07-stores.md]
+  - [Quillon Café Pier Street, sells, Huila Sunrise, 07-stores.md]
+  - [Quillon Café Pier Street, sells, Morning Harbor Blend, 07-stores.md]
+  - [Quillon Café Pier Street, sells, Hazelnut Oat Latte, 07-stores.md]
+  - [Quillon Café Pier Street, sells, Vanilla Dairy Latte, 07-stores.md]
+  - [Quillon Café Pier Street, sells, Cascara Cherry Tea, 07-stores.md]
+  - [Quillon Café Old Mill, locatedIn, Fernhill, 07-stores.md]
+  - [Quillon Café Old Mill, sells, Sidama Bloom, 07-stores.md]
+  - [Quillon Café Old Mill, sells, Dark Fernhill Blend, 07-stores.md]
+  - [Quillon Café Old Mill, sells, Quillon Cold Brew, 07-stores.md]
+  - [Quillon Café Old Mill, sells, Vanilla Dairy Latte, 07-stores.md]
+  - [Quillon Online Shop, sells, Huila Sunrise, 07-stores.md]
+  - [Quillon Online Shop, sells, Sidama Bloom, 07-stores.md]
+  - [Quillon Online Shop, sells, Morning Harbor Blend, 07-stores.md]
+  - [Quillon Online Shop, sells, Dark Fernhill Blend, 07-stores.md]
+  - [Quillon Online Shop, sells, Morning Harbor Ground, 07-stores.md]
+  - [Quillon Online Shop, sells, Cascara Cherry Tea, 07-stores.md]
+  - [Greenbasket Markets, sells, Morning Harbor Ground, 07-stores.md]
+  - [Greenbasket Markets, sells, Quillon Cold Brew, 07-stores.md]
+  - [Greenbasket Markets, sells, Hazelnut Oat Latte, 07-stores.md]
+  # incidents
+  - [INC-2026-07, reportedBy, Amberline Syrups, 08-incident-2026-07-syrup.md]
+  - [INC-2026-07, affects, Vanilla Syrup, 08-incident-2026-07-syrup.md]
+  - [INC-2026-07, involvesAllergen, Tree Nuts, 08-incident-2026-07-syrup.md]
+  - [INC-2026-09, reportedBy, Cooperativa Alto Huila, 09-incident-2026-09-frost.md]
+  - [INC-2026-09, affects, Huila Washed Caturra, 09-incident-2026-09-frost.md]
+  - [INC-2026-09, affects, Cooperativa Alto Huila, 09-incident-2026-09-frost.md]
+  - [INC-2026-11, affects, Fernhill Roastery, 10-incident-2026-11-fernhill.md]
