@@ -65,7 +65,7 @@ No graph database and no RAG framework. The graph lives in networkx and JSON, so
 ```text
 graphy/      taxonomy.py  ontology.py  kg.py  extract.py  graphrag.py  rag.py  evaluate.py  viz.py  cli.py
 data/        docs/ (11 documents)  taxonomy.yaml  ontology.yaml  gold.yaml  questions.yaml
-concepts/    6 concept pages: theory, diagrams, real examples, sources
+concepts/    7 concept pages: theory, diagrams, real examples, sources
 lessons/     8 lessons: one video episode each
 tests/       offline tests
 ```

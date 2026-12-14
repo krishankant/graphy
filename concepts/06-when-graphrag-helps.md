@@ -1,6 +1,6 @@
 # 06 · When GraphRAG helps (and when it doesn't)
 
-**[← 05 GraphRAG](05-graphrag.md)** · **[Concepts](README.md)** · **Lesson: [8 Evaluate, then ship](../lessons/08-evaluate-and-ship.md)**
+**[← 05 GraphRAG](05-graphrag.md)** · **[Concepts](README.md)** · **Lesson: [8 Evaluate, then ship](../lessons/08-evaluate-and-ship.md)** · **[07 Tables vs documents →](07-tables-vs-documents.md)**
 
 > **The idea in one sentence.** A knowledge graph pays off when your questions depend on **connections between facts kept in different places**, or on **categories and rules**, and when you can afford to **build and maintain the graph well**. Otherwise, plain RAG is cheaper and just as good.
 
