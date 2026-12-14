@@ -26,17 +26,21 @@ The first command that embeds text downloads the small `BAAI/bge-small-en-v1.5` 
 
 ## 2. Meet Quillon Coffee Co.
 
+The company's 11 documents live in `data/docs/`:
+
 | File | What it says |
 | --- | --- |
-| `01-coffee-farms.md` | four farms, their regions, certifications and the coffee lots they supply |
-| `02-ingredient-suppliers.md` | milk, oat base and syrups, and their allergens |
-| `03-facilities.md` | two roasteries and a canning plant, and where they are |
-| `04-whole-bean-and-ground.md` | five coffees: which lots go in, where they're roasted |
-| `05-ready-to-drink.md` | three cans: what goes in each |
-| `06-tea.md` | a tea made from coffee-cherry husks |
-| `07-stores.md` | which café or shop sells what |
-| `08-`, `09-`, `10-incident-*.md` | a syrup cross-contact, a frost, a roaster outage |
-| `11-allergen-policy.md` | what to do when an allergen is found |
+| `data/docs/01-coffee-farms.md` | four farms, their regions, certifications and the coffee lots they supply |
+| `data/docs/02-ingredient-suppliers.md` | milk, oat base and syrups, and their allergens |
+| `data/docs/03-facilities.md` | two roasteries and a canning plant, and where they are |
+| `data/docs/04-whole-bean-and-ground.md` | five coffees: which lots go in, where they're roasted |
+| `data/docs/05-ready-to-drink.md` | three cans: what goes in each |
+| `data/docs/06-tea.md` | a tea made from coffee-cherry husks |
+| `data/docs/07-stores.md` | which café or shop sells what |
+| `data/docs/08-incident-2026-07-syrup.md` | a syrup cross-contact |
+| `data/docs/09-incident-2026-09-frost.md` | a frost in the Huila coffee region |
+| `data/docs/10-incident-2026-11-fernhill.md` | a roaster outage |
+| `data/docs/11-allergen-policy.md` | what to do when an allergen is found |
 
 Each document is about **one kind of thing**, the way real company documents are. Facts about one product are spread across several files. That is normal, and it's the root of the problem.
 
