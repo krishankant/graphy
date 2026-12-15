@@ -1,0 +1,71 @@
+site_name: graphy
+site_description: "A course and a working application: taxonomy, ontology and GraphRAG, to make AI answers over your own documents more reliable."
+site_url: https://krishankant.github.io/graphy/
+repo_url: https://github.com/krishankant/graphy
+repo_name: krishankant/graphy
+edit_uri: edit/main/
+docs_dir: site
+site_dir: _site
+strict: true
+# site/ is symlinks; watch the real folders so `mkdocs serve` rebuilds on edits
+watch: [README.md, COURSE_PLAN.md, lessons, concepts]
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+extra_css: [stylesheets/extra.css]
+hooks: [site_hooks/links.py]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: README.md
+  - Course plan: COURSE_PLAN.md
+  - Lessons:
+      - "Lesson 1 · The problem: plain RAG on a real business question": lessons/01-the-problem.md
+      - "Lesson 2 · Build a taxonomy": lessons/02-taxonomy.md
+      - "Lesson 3 · Design an ontology": lessons/03-ontology.md
+      - "Lesson 4 · Build the knowledge graph and let it reason": lessons/04-knowledge-graph.md
+      - "Lesson 5 · Extract the graph with an LLM": lessons/05-extraction.md
+      - "Lesson 6 · GraphRAG local search": lessons/06-local-search.md
+      - "Lesson 7 · GraphRAG global search": lessons/07-global-search.md
+      - "Lesson 8 · Evaluate, then ship": lessons/08-evaluate-and-ship.md
+  - Concepts:
+      - concepts/README.md
+      - "01 · Why plain RAG needs structure": concepts/01-why-structure.md
+      - "02 · Taxonomy: sorting things into a tree": concepts/02-taxonomy.md
+      - "03 · Ontology: the rules of your world": concepts/03-ontology.md
+      - "04 · Knowledge graphs: facts you can walk": concepts/04-knowledge-graphs.md
+      - "05 · GraphRAG: retrieval that follows connections": concepts/05-graphrag.md
+      - "06 · When GraphRAG helps (and when it doesn't)": concepts/06-when-graphrag-helps.md
+      - "07 · Tables, documents, or both: where ontology-based GraphRAG fits": concepts/07-tables-vs-documents.md
