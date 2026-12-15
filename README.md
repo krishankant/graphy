@@ -1,6 +1,6 @@
 # graphy
 
-**[Course plan](COURSE_PLAN.md)** · **[Concepts (start here)](concepts/README.md)** · **[Lesson 1](lessons/01-the-problem.md)**
+**[Course plan](COURSE_PLAN.md)** · **[Concepts (start here)](concepts/README.md)** · **[Lesson 1](lessons/01-the-problem.md)** · **[Read it as a website](https://krishankant.github.io/graphy/)**
 
 ---
 
